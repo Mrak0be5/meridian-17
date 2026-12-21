@@ -1,0 +1,117 @@
+'use strict';
+const byId=id=>document.getElementById(id);
+const $$=selector=>Array.from(document.querySelectorAll(selector));
+const tabs=$$('.tabs button'),scene=byId('scene'),large=byId('gallery');
+let frame=0;
+function selectScene(index){
+  frame=(index+tabs.length)%tabs.length;
+  tabs.forEach((v,i)=>v.setAttribute('aria-pressed',String(i===frame)));
+  const item=tabs[frame];
+  const title=item.dataset.caption;
+  const src='img/'+item.dataset.image+'.png';
+  for(const image of [scene,byId('big')]){image.src=src;image.alt=title;}
+  byId('caption').textContent=title;
+  byId('big-caption').textContent=title;
+  byId('chapter').textContent=String(frame+1).padStart(2,'0')+' / '+String(tabs.length).padStart(2,'0');
+}
+tabs.forEach((button,index)=>button.addEventListener('click',()=>selectScene(index)));
+byId('prev').addEventListener('click',()=>selectScene(frame-1));
+byId('next').addEventListener('click',()=>selectScene(frame+1));
+document.querySelector('.shot').addEventListener('click',()=>large.showModal());
+byId('close').addEventListener('click',()=>large.close());
+large.addEventListener('click',ev=>{if(ev.target===large)large.close()});
+document.addEventListener('keydown',ev=>{
+  if(!['ArrowLeft','ArrowRight'].includes(ev.key)||ev.altKey||ev.ctrlKey||ev.metaKey)return;
+  if(!large.open&&!document.querySelector('.show').contains(ev.target))return;
+  ev.preventDefault();
+  selectScene(frame+(ev.key==='ArrowRight'?1:-1));
+  if(!large.open&&tabs.includes(ev.target))tabs[frame].focus({preventScroll:true});
+});
+const prices=[35,60,90],taxes=[8,12,16];
+const titles=['Южный оптовый двор','Луговой кооператив','Северный склад тары'];
+const bundles=new Intl.PluralRules('ru');
+const money=v=>'$ '+Math.floor(v).toLocaleString('ru-RU');
+const enabled=id=>byId(id).checked;
+const choices=$$('[data-index]');
+let market=0;
+function total(){
+  const quote=Number(byId('price').value);
+  const extra=Math.floor(quote*prices[market]/100);
+  const resident=enabled('home'),privilege=byId('privilege');
+  privilege.disabled=!resident;
+  if(!resident)privilege.checked=false;
+  const local=resident?Math.floor(quote*(privilege.checked?25:20)/100):0;
+  const addition=local+(enabled('port')?Math.floor(quote*15/100):0);
+  const gross=quote+extra+addition;
+  const fees=(enabled('ward')?Math.floor(gross/20):0)+(enabled('convoy')?Math.floor(gross*taxes[market]/100):0);
+  const net=gross-fees;
+  const stacks=net<=3000?1:Math.ceil(net/(net<=10000?2500:10000));
+  const duration=((net<=3000?12:22)*stacks/30).toLocaleString('ru-RU',{maximumFractionDigits:2});
+  byId('nominal').textContent=money(quote);
+  byId('freight-pct').textContent='+'+prices[market]+'%';
+  byId('rate').textContent='−'+taxes[market]+'%';
+  byId('freight').textContent=money(extra);
+  byId('perks').textContent=money(addition);
+  byId('fees').textContent=(fees?'− ':'')+money(fees);
+  byId('payout').textContent=money(net);
+  const noun=({one:'пачка',few:'пачки',many:'пачек'})[bundles.select(stacks)];
+  byId('pickup').textContent=stacks+' '+noun+' · Держите E около '+duration+' с. Через 1,47 с остаток могут забрать другие игроки.';
+}
+function selectMarket(index){
+  market=index;
+  choices.forEach(v=>v.setAttribute('aria-pressed',String(Number(v.dataset.index)===market)));
+  $$('#paths path').forEach((v,i)=>v.classList.toggle('visible',i===market));
+  byId('client').textContent=titles[index];
+  byId('mileage').textContent=byId('market'+market).dataset.meters+' м';
+  total();
+}
+for(const v of choices)v.addEventListener('click',()=>selectMarket(Number(v.dataset.index)));
+for(const v of $$('.checkout input'))v.addEventListener('input',total);
+selectMarket(0);
+let pending=0;
+function updateWorld(i){
+  const state=byId('state'+i),detail=byId('info'+i);
+  const addr='5.222.122.96:'+(23711+i);
+  state.textContent='Проверяем';
+  state.classList.remove('live');
+  detail.textContent=addr;
+  return new Promise(resolve=>{
+    let ws,over=false;
+    const finish=data=>{
+      if(over)return;
+      over=true;
+      clearTimeout(timer);
+      if(ws)ws.close();
+      if(data){
+        state.textContent='На связи';
+        state.classList.add('live');
+        detail.textContent='В мире '+data.players+' / '+data.capacity+'   ·   Патруль '+data.patrol+'   ·   Соло '+data.solo;
+      }else state.textContent='Ответа нет';
+      resolve();
+    };
+    const timer=setTimeout(()=>finish(null),6500);
+    try{
+      ws=new WebSocket('wss://'+addr+'/atrium');
+      ws.onopen=()=>ws.send(JSON.stringify({protocol:3,pass:'',health:true}));
+      ws.onerror=ws.onclose=()=>finish(null);
+      ws.onmessage=e=>{
+        let v;
+        try{v=JSON.parse(e.data);}catch{finish(null);return;}
+        const valid=v.mode==='public'&&v.protocol===3&&v.version===17&&v.hz===30&&v.seasonal===!!i&&v.capacity===100&&
+          [v.players,v.patrol,v.solo].every(x=>Number.isInteger(x)&&x>=0&&x<=100);
+        finish(valid?v:null);
+      };
+    }catch{finish(null);}
+  });
+}
+async function refresh(){
+  if(pending)return;
+  pending=1;
+  byId('refresh').disabled=true;
+  await Promise.all([updateWorld(0),updateWorld(1)]);
+  pending=0;
+  byId('refresh').disabled=false;
+}
+byId('refresh').addEventListener('click',refresh);
+if(location.protocol==='https:'&&location.hostname==='mrak0be5.github.io')refresh();
+else for(const i of [0,1])byId('state'+i).textContent='Проверить связь';
