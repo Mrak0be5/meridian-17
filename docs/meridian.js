@@ -36,7 +36,11 @@ const choices=$$('[data-index]');
 let market=0;
 function total(){
   const quote=Number(byId('price').value);
-  const extra=Math.floor(quote*prices[market]/100);
+  const legal17 = byId('legal');
+  legal17.disabled = !enabled('home');
+  if (legal17.disabled) legal17.checked = false;
+  const rate17 = legal17.checked ? 0 : prices[market];
+  const extra = Math.floor(quote*rate17/100);
   const resident=enabled('home'),privilege=byId('privilege');
   privilege.disabled=!resident;
   if(!resident)privilege.checked=false;
@@ -48,14 +52,16 @@ function total(){
   const stacks=net<=3000?1:Math.ceil(net/(net<=10000?2500:10000));
   const duration=((net<=3000?12:22)*stacks/30).toLocaleString('ru-RU',{maximumFractionDigits:2});
   byId('nominal').textContent=money(quote);
-  byId('freight-pct').textContent='+'+prices[market]+'%';
+  byId('freight-pct').textContent='+'+rate17+'%';
   byId('rate').textContent='−'+taxes[market]+'%';
   byId('freight').textContent=money(extra);
   byId('perks').textContent=money(addition);
   byId('fees').textContent=(fees?'− ':'')+money(fees);
   byId('payout').textContent=money(net);
   const noun=({one:'пачка',few:'пачки',many:'пачек'})[bundles.select(stacks)];
-  byId('pickup').textContent=stacks+' '+noun+' · Держите E около '+duration+' с. Через 1,47 с остаток могут забрать другие игроки.';
+  const priority17 = net <= 3000 ? 4 : 4 + 2 * Math.min(stacks,90);
+  const target17 = legal17.checked ? 'После подбора деньги поступят на счёт.' : 'Заберите наличные, пока вы в маске.';
+  byId('pickup').textContent=stacks+' '+noun+' · Удерживайте E около '+duration+' с. На подбор у вас '+priority17+' с приоритета. '+target17;
 }
 function selectMarket(index){
   market=index;
