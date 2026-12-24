@@ -2,11 +2,13 @@
 
 Сетевая игра для Windows x64 на Unreal Engine 5.9. Начните горожанином, выйдите в патруль или соберите отряд из трёх человек. Загружайте фургон и возите добычу на рынки Кольца. Для сдачи груза остановитесь в круге с символом коробки. За контроль над районами сражаются кланы.
 
-[Скачать для Windows](https://github.com/Mrak0be5/meridian-17/releases/download/v17.0.1/Meridian-17-Windows.zip) · [Карта и расчёт выручки](https://mrak0be5.github.io/meridian-17/) · [Руководство игрока](https://mrak0be5.github.io/meridian-17/guide.pdf)
+[Скачать для Windows](https://github.com/Mrak0be5/meridian-17/releases/download/v17.0.2/Meridian-17-Windows.zip) · [Карта и расчёт выручки](https://mrak0be5.github.io/meridian-17/) · [Руководство игрока](https://mrak0be5.github.io/meridian-17/guide.pdf)
 
-## Обновление 17.0.1 · Цена риска
+## Обновление 17.0.2 · Город и снабжение
 
-На «Маяке» с 28 декабря 2026 года в 00:00 UTC изменятся цены, выплаты за аресты и правила уличной отмывки. «Гавань» сохраняет прежние цены. Перед сменой недели обновите игру через **Meridian 17.exe**. [Подробнее об изменениях](https://github.com/Mrak0be5/meridian-17/releases/tag/v17.0.1).
+GPS восстанавливает маршрут к рынкам после разрыва связи. В чате появилась кириллица. В сети снабжения видны пройденные этапы, условия исследования и баланс грязных денег. У домашнего сейфа откройте рюкзак для передачи вещей. Новое управление описано в PLAY.txt.
+
+На «Маяке» с 28 декабря 2026 года в 00:00 UTC изменятся цены, выплаты за аресты и правила уличной отмывки. «Гавань» сохраняет прежние цены. Перед сменой недели обновите игру через **Meridian 17.exe**. [Подробнее об изменениях](https://github.com/Mrak0be5/meridian-17/releases/tag/v17.0.2).
 
 ## Первый запуск
 
@@ -39,6 +41,6 @@
 
 ## Файлы
 
-[Сервер Linux x86-64](https://github.com/Mrak0be5/meridian-17/releases/download/v17.0.1/Meridian-17-Server-Linux-x64.tar.gz) · [Контрольные суммы](https://github.com/Mrak0be5/meridian-17/releases/download/v17.0.1/SHA256.txt) · [Страница выпуска](https://github.com/Mrak0be5/meridian-17/releases/tag/v17.0.1)
+[Сервер Linux x86-64](https://github.com/Mrak0be5/meridian-17/releases/download/v17.0.2/Meridian-17-Server-Linux-x64.tar.gz) · [Контрольные суммы](https://github.com/Mrak0be5/meridian-17/releases/download/v17.0.2/SHA256.txt) · [Страница выпуска](https://github.com/Mrak0be5/meridian-17/releases/tag/v17.0.2)
 
 Клиент и сервер версии 17 используют собственные каталоги данных. Оставьте [Meridian 16](https://mrak0be5.github.io/meridian-16/) в отдельной папке. Передавайте друзьям ссылку на дистрибутив и код отряда. Личные файлы входа и восстановления храните у себя.
