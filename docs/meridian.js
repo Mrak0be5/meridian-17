@@ -8,7 +8,7 @@ function selectScene(index){
   tabs.forEach((v,i)=>v.setAttribute('aria-pressed',String(i===frame)));
   const item=tabs[frame];
   const title=item.dataset.caption;
-  const src='img/'+item.dataset.image+'.png';
+  const src='img/'+item.dataset.image;
   for(const image of [scene,byId('big')]){image.src=src;image.alt=title;}
   byId('caption').textContent=title;
   byId('big-caption').textContent=title;
