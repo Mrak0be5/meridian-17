@@ -1,3 +1,4 @@
+/* Meridian 17.2.0 (170200) */
 'use strict';
 const byId=id=>document.getElementById(id);
 const $$=selector=>Array.from(document.querySelectorAll(selector));
