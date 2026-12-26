@@ -1,4 +1,4 @@
-/* Meridian 17.2.0 (170200) */
+/* Meridian 17.3.0 (170300) */
 'use strict';
 const byId=id=>document.getElementById(id);
 const $$=selector=>Array.from(document.querySelectorAll(selector));
@@ -81,7 +81,7 @@ function updateWorld(i){
   const addr='5.222.122.96:'+(23711+i);
   state.textContent='Проверяем';
   state.classList.remove('live');
-  detail.textContent=addr;
+  detail.textContent='Проверяем связь…';
   return new Promise(resolve=>{
     let ws,over=false;
     const finish=data=>{
@@ -93,7 +93,7 @@ function updateWorld(i){
         state.textContent='На связи';
         state.classList.add('live');
         detail.textContent='В мире '+data.players+' / '+data.capacity+'   ·   Патруль '+data.patrol+'   ·   Соло '+data.solo;
-      }else state.textContent='Ответа нет';
+      }else{state.textContent='Ответа нет';detail.textContent='Проверьте соединение и повторите попытку.';}
       resolve();
     };
     const timer=setTimeout(()=>finish(null),6500);
@@ -122,3 +122,11 @@ async function refresh(){
 byId('refresh').addEventListener('click',refresh);
 if(location.protocol==='https:'&&location.hostname==='mrak0be5.github.io')refresh();
 else for(const i of [0,1])byId('state'+i).textContent='Проверить связь';
+
+const cinema=document.querySelector('#film video');
+document.querySelector('.trailer-link').addEventListener('click',()=>{
+  cinema.muted=true;
+  const playback=cinema.play();
+  if(playback)playback.catch(()=>{ /* The standard player controls remain available. */ });
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)cinema.pause()});
