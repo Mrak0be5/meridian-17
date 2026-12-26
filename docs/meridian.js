@@ -1,4 +1,4 @@
-/* Meridian 17.3.0 (170300) */
+/* Meridian 17.4.0 (170400) */
 'use strict';
 const byId=id=>document.getElementById(id);
 const $$=selector=>Array.from(document.querySelectorAll(selector));
@@ -104,7 +104,7 @@ function updateWorld(i){
       ws.onmessage=e=>{
         let v;
         try{v=JSON.parse(e.data);}catch{finish(null);return;}
-        const valid=v.mode==='public'&&v.protocol===3&&v.version===17&&v.hz===30&&v.seasonal===!!i&&v.capacity===100&&
+        const valid=v!==null&&v.mode==='public'&&v.protocol===3&&v.version===17&&v.hz===30&&v.seasonal===!!i&&v.capacity===100&&
           [v.players,v.patrol,v.solo].every(x=>Number.isInteger(x)&&x>=0&&x<=100);
         finish(valid?v:null);
       };

@@ -8,13 +8,13 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src wss://5.222.122.96:23711 wss://5.222.122.96:23712; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="description" content="Меридиан 17. Командные ограбления, погони и борьба за районы города. Скачайте игру для Windows, выберите мир и выходите на первую смену.">
-<meta property="og:title" content="Meridian 17.3 · Атриум">
-<meta property="og:description" content="Проведите груз через тоннель или встретьте колонну на стороне патруля.">
-<meta property="og:image" content="https://mrak0be5.github.io/meridian-17/img/atrium-og.jpg">
-<title>Meridian 17 · Атриум</title>
+<meta property="og:title" content="Meridian 17.4.0 · Ночная смена">
+<meta property="og:description" content="Начните с заказа Веги, локальной тренировки или выхода в патруль.">
+<meta property="og:image" content="https://mrak0be5.github.io/meridian-17/img/night-og.jpg">
+<title>Meridian 17.4.0 · Ночная смена</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="meridian.css?v=170300">
-<script src="meridian.js?v=170300" defer></script>
+<link rel="stylesheet" href="meridian.css?v=170400">
+<script src="meridian.js?v=170400" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" width="0" height="0"><defs>
@@ -30,50 +30,73 @@
 <div class="opening" id="top">
 <header class="wrap nav">
 <a href="#top" class="logo" aria-label="Meridian 17"><svg><use href="#brand"/></svg>MERIDIAN <b>17</b></a>
-<nav aria-label="Навигация"><a href="#district">Кадры</a><a href="#transport">Карта</a><a href="#realms">Миры</a><a href="#start">Как играть</a></nav>
+<nav aria-label="Навигация"><a href="#start">Как играть</a><a href="#district">Кадры</a><a href="#transport">Карта</a><a href="#realms">Миры</a></nav>
 <a href="guide.pdf" class="plain top-link">Руководство <svg><use href="#ext"/></svg></a>
 </header>
 <main id="content">
 <section class="hero wrap" aria-labelledby="headline">
 <div class="banner">
-<div class="eyebrow accent"><span class="dash"></span> Атриум   /   Онлайн-экшен   ·   16+</div>
-<h1 id="headline">Война за<br><em>районы</em></h1>
-<p class="intro">Соберите отряд, заберите груз и пройдите через кордон. Или выходите в патруль и перехватите фургон у тоннеля.</p>
+<div class="eyebrow accent"><span class="dash"></span> Meridian 17.4.0 · Windows · 16+</div>
+<h1 id="headline">Ночная<br><em>смена</em></h1>
+<p class="intro">Возьмите заказ Веги или выйдите в патруль. Начните с тренировки или соберите отряд в одном мире.</p>
 <div class="actions">
-<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.3.0/Meridian-17-Windows.zip" class="primary"><svg><use href="#wind"/></svg><span>Скачать для Windows</span><svg><use href="#down"/></svg></a>
-<a href="#film" class="plain trailer-link"><span aria-hidden="true">▶</span> Смотреть ролик · 0:18</a>
+<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.4.0/Meridian-17-Windows.zip" class="primary"><svg><use href="#wind"/></svg><span>Скачать для Windows</span><svg><use href="#down"/></svg></a>
+<a href="#film" class="plain trailer-link"><span aria-hidden="true">▶</span> Смотреть ролик</a>
 </div>
-<div class="build">Версия 17.3.0 <i></i> Windows x64 <i></i> ZIP, 1,98 ГиБ <i></i> DX12</div>
+<div class="build">Windows x64 <i></i> ZIP, 1,98 ГиБ <i></i> DX12</div>
 </div>
 <div class="station"><div class="scope" aria-hidden="true"><span></span></div><div><span class="micro">Точка сбора</span><strong>Торговый центр</strong></div></div>
 </section>
 </main></div>
-<div class="strip"><div class="wrap strip-inner">
-<p><b>100</b> мест в мире</p><p><b>10</b> поселений</p><p><b>60</b> участков</p><p><b>2</b> игровых мира</p>
-</div></div>
 <div class="wrap">
-<section id="district" class="space">
-<div class="lead"><div><p class="eyebrow accent">01 &nbsp; / &nbsp; Район</p><h2>Одна смена в городе</h2></div>
-<p class="support">Пройдите от галереи до ночного рынка вместе с Вегой. Все пять кадров и ролик сняты в Windows-версии 17.3.0 со скрытым интерфейсом.</p></div>
+<section id="start" class="space intro-screen border">
+<div><h2>Первая смена</h2>
+<p class="support">Распакуйте весь ZIP. Запустите <strong>Meridian 17.exe</strong> для проверки обновлений. Для игры без сети откройте <strong>Meridian Practice.exe</strong>.</p>
+<p class="note">Полное руководство находится в <strong>PLAY.txt</strong> внутри архива. <a href="guide.pdf">Открыть руководство PDF</a></p>
+<p class="note">Если Windows сообщает о нехватке MSVCP140.dll, установите <a href="https://aka.ms/vc14/vc_redist.x64.exe">Visual C++ x64</a>.</p>
+</div>
+<div class="quick">
+<fieldset class="quick-input">
+<legend>Управление</legend>
+<input id="quick-keys" name="quick-device" type="radio" checked><label for="quick-keys">Клавиатура</label>
+<input id="quick-pad" name="quick-device" type="radio"><label for="quick-pad">Геймпад</label>
+<div class="quick-routes">
+<details open><summary>Выберите мир и роль</summary><p>В «Тренировке» можно освоиться на локальном сервере. Для игры с друзьями выберите один мир и откройте «Отряд». Для заказа Веги выберите горожанина, для остановки нарушителей — полицейского.</p></details>
+<details open><summary>Горожанин · заказ и награда</summary>
+<p>Откройте <kbd class="keys">V</kbd><kbd class="pad">RB</kbd> → «Заказ Веги». У витрины удерживайте <kbd class="keys">E</kbd><kbd class="pad">X</kbd>, чтобы надеть маску. Отпустите кнопку и удерживайте её снова, чтобы взять товар. Продайте товар, заберите выручку из конверта и удерживайте <kbd class="keys">E</kbd><kbd class="pad">X</kbd> у метро до конца отсчёта. В итогах нажмите <kbd class="keys">U</kbd><kbd class="pad">↑</kbd>, чтобы открыть награды.</p>
+<p>В штабе выберите ящик со склада для следующей смены. Навигатор приведёт к разгрузке.</p></details>
+<details><summary>Патруль · остановка и задержание</summary>
+<p class="keys"><kbd>G</kbd> — остановить, <kbd>E</kbd> — надеть наручники. После задержания <kbd>U</kbd> — оформить, <kbd>RShift + U</kbd> — сопроводить.</p>
+<p class="pad">Нажмите <kbd>↑</kbd> на крестовине для остановки и удерживайте <kbd>X</kbd>, чтобы надеть наручники. После задержания <kbd>↑</kbd> — оформить, <kbd>←</kbd> — сопроводить.</p></details>
+<details><summary>Магазин и расчёты</summary>
+<p>На ценнике уже учтена розничная наценка. Декодер стоит $450, а после исследования узла №7 — $180. Для покупки от $5 000 подтвердите сумму вторым нажатием в течение трёх секунд.</p>
+<p>В наручниках можно дождаться решения патруля. Чтобы предложить деньги, выберите сумму <span class="keys">клавишами <kbd>0–4</kbd></span><span class="pad">крестовиной <kbd>←</kbd> <kbd>→</kbd></span> и подтвердите кнопкой <kbd class="keys">Enter</kbd><kbd class="pad">A</kbd>.</p></details>
+<details><summary>Настройте камеру и графику</summary><p>Во вкладке «Камера» настройте мышь, мёртвую зону стика и прицеливание. Там же можно уменьшить вспышки и тряску. Рекомендация по графике учитывает объём видеопамяти.</p></details>
+</div>
+</fieldset>
+</div>
+</section>
+<section id="district" class="space border">
+<div class="lead"><h2>Кадры ночной смены</h2><p class="support">От торгового центра до мокрых улиц у метро.</p></div>
 <div class="show">
 <div class="poster">
-<button class="shot" type="button" aria-label="Смотреть кадр крупно"><img id="scene" src="img/atrium-lobby.webp" alt="Вега в торговом центре" decoding="async" width="1920" height="1080"><span><svg><use href="#ext"/></svg></span></button>
+<button class="shot" type="button" aria-label="Смотреть кадр крупно"><img id="scene" src="img/night-lobby.webp" alt="Вега в торговом центре" loading="lazy" decoding="async" width="1920" height="1080"><span><svg><use href="#ext"/></svg></span></button>
 <div class="scene-foot"><span class="micro" id="chapter">01 / 05</span><div class="spool"><button type="button" id="prev" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button><button type="button" id="next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button></div><span id="caption" aria-live="polite">Вега в торговом центре</span></div>
 </div>
-<div class="tabs" aria-label="Кадры из игры">
-<button type="button" aria-pressed="true" data-image="atrium-lobby.webp" data-caption="Вега в торговом центре"><span class="micro">01</span><span><b>Встреча в галерее</b><span>Начните с поручения Веги. Соберите отряд в одном мире или потренируйтесь на локальном сервере.</span></span></button>
-<button type="button" aria-pressed="false" data-image="atrium-city.webp" data-caption="Торговый квартал днём"><span class="micro">02</span><span><b>Квартал у метро</b><span>От станции до витрины всего несколько шагов. В рюкзаке есть место для добычи, но в маске вас заметит патруль.</span></span></button>
-<button type="button" aria-pressed="false" data-image="atrium-sunset.webp" data-caption="Вега на площади перед закатом"><span class="micro">03</span><span><b>На закате</b><span>Через площадь проходит короткий путь к скупщику. После продажи заберите конверт с земли.</span></span></button>
-<button type="button" aria-pressed="false" data-image="atrium-blue.webp" data-caption="Сумерки у входа в метро"><span class="micro">04</span><span><b>После смены</b><span>Деньги в руках можно потерять. Идите к выходу с добычей и удерживайте кнопку действия.</span></span></button>
-<button type="button" aria-pressed="false" data-image="atrium-rain.webp" data-caption="Огни павильонов после дождя"><span class="micro">05</span><span><b>Ночной рынок</b><span>За тоннелем открываются дальние рынки Кольца. Сравните цены и выберите, куда везти груз.</span></span></button>
+<div class="tabs" aria-label="Выбрать кадр">
+<button type="button" aria-pressed="true" data-image="night-lobby.webp" data-caption="Вега в торговом центре"><span><b>Галерея</b></span></button>
+<button type="button" aria-pressed="false" data-image="night-city.webp" data-caption="Торговый квартал днём"><span><b>Квартал у метро</b></span></button>
+<button type="button" aria-pressed="false" data-image="night-sunset.webp" data-caption="Площадь у метро на закате"><span><b>Закат</b></span></button>
+<button type="button" aria-pressed="false" data-image="night-blue.webp" data-caption="Вход в метро в сумерках"><span><b>Сумерки</b></span></button>
+<button type="button" aria-pressed="false" data-image="night-rain.webp" data-caption="Огни павильонов после дождя"><span><b>После дождя</b></span></button>
 </div>
 </div>
 <div id="film" class="film">
-<div><p class="eyebrow accent">Атриум &nbsp; / &nbsp; 00:18</p><h3>От заката до дождя</h3><p>Смена света на площади у метро. Видео из игры, без звука.</p><a href="img/atrium.mp4" download>Скачать видео в Full HD</a></div>
-<video controls muted playsinline preload="none" poster="img/atrium-sunset.webp" width="1920" height="1080" aria-label="Вега в галерее и на площади у метро при разном освещении"><source src="img/atrium.mp4" type="video/mp4"></video>
+<div><h3>От заката до дождя</h3><p>Видео из игры.</p><a href="img/night.mp4" download>Скачать видео</a></div>
+<video controls muted playsinline preload="none" poster="img/night-sunset.webp" width="1920" height="1080" aria-label="Видео из игры"><source src="img/night.mp4" type="video/mp4"></video>
 </div></section>
 <section class="space border" id="transport">
-<div class="lead"><div><p class="eyebrow accent">02 &nbsp; / &nbsp; Кольцо</p><h2>Куда везти груз?</h2></div><p class="support">Выберите рынок на карте и посчитайте, сколько денег окажется у ваших ног после продажи.</p></div>
+<div class="lead"><div><h2>Куда везти груз?</h2></div><p class="support">Выберите рынок на карте и посчитайте, сколько денег окажется у ваших ног после продажи.</p></div>
 <div class="trade">
 <div class="atlas">
 <div class="compass"><svg aria-hidden="true"><use href="#map"/></svg> Кольцо &nbsp; / &nbsp; 2 × 2 км</div>
@@ -114,36 +137,27 @@
 <p class="note">Укажите цену партии с учётом ранга и розыска. Местная надбавка действует на рынке своего сектора. При торговой специализации поселения она вырастает с 20% до 25%. Для легальной продажи нужны собственные ящики, дом в секторе рынка и нулевой розыск. Без маски надбавки за расстояние нет. После подбора деньги за легальную поставку зачисляются на счёт. В расчёте предполагается свободное место в фондах. Точный чек покажет игра.</p>
 </section>
 <section id="realms" class="space border">
-<div class="lead"><div><p class="eyebrow accent">03 &nbsp; / &nbsp; Подключение</p><h2>Два ритма игры</h2></div><button id="refresh" class="plain" type="button">Проверить связь <svg><use href="#arrow"/></svg></button></div>
+<div class="lead"><div><h2>Состояние миров</h2></div><button id="refresh" class="plain" type="button">Проверить связь <svg><use href="#arrow"/></svg></button></div>
 <div class="worlds">
 <article><div class="world-title"><p class="micro">Мир 01 &nbsp; / &nbsp; <kbd>F4</kbd></p><span class="dot" id="state0">Проверяем</span></div>
 <h3>Гавань</h3><p>Постоянный мир. Начните с $ 6 500 и обустройте дом, который останется у вас после конца недели.</p><div class="reading" id="info0">Подключение через игру</div><div class="solo">Одиночный вход с 00-й по 29-ю минуту каждого часа</div></article>
 <article><div class="world-title"><p class="micro">Мир 02 &nbsp; / &nbsp; <kbd>F5</kbd></p><span class="dot" id="state1">Проверяем</span></div>
 <h3>Маяк</h3><p>Смена сезона по понедельникам в 00:00 UTC. На старте $ 1 200. Ранг досье и косметика сохраняются.</p><div class="reading" id="info1">Подключение через игру</div><div class="solo">Одиночный вход с 30-й по 59-ю минуту каждого часа</div></article>
 </div>
-<p class="note"><strong>Новое в 17.3.0</strong> Выберите «Играть», «Отряд» или «Тренировка» на первом экране. Клавиша <kbd>V</kbd> или <kbd>RB</kbd> на геймпаде открывает быстрое меню. Удерживайте <kbd>Tab</kbd> для перехода к 12 разделам планшета.
-<a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.3.0">Все изменения</a> · <a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.2.0">Предыдущая версия</a></p>
+<p class="note"><strong>Новое в 17.4.0</strong> Настройте камеру и геймпад, подготовьте груз на складе и заберите награды из итогов смены. В магазине теперь показана сумма к оплате, а каждый участник отряда сам решает, идти ли в следующую смену.
+<a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.4.0">Все изменения</a> · <a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.3.0">Предыдущая версия</a></p>
 <p class="note"><strong>Как вернуться к своему персонажу</strong> Выберите тот же мир на том же ПК. Если Windows не смогла сохранить профиль, нажмите <kbd>R</kbd> для повторной попытки. В этом случае <kbd>G</kbd> откроет гостевой сеанс до выхода из игры.</p>
 <p class="note">Общий мир доступен круглосуточно. В одиночной смене свой прогресс, без отрядов и кланов. Перейти можно из штаба через <kbd>RShift + F3</kbd> → «Неделя» → <kbd>G</kbd>.</p>
 </section>
-<section id="start" class="space intro-screen border">
-<div><p class="eyebrow accent">04 &nbsp; / &nbsp; Первый вечер</p><h2>Выйти на смену</h2><p class="support">Для игры в компании выберите один мир. Тренировку с личным локальным сервером можно запустить без интернета.</p><p class="note">Если Windows не может защитить новый профиль, клавиша <kbd>G</kbd> на экране ошибки открывает гостевой вход. После смены мира или закрытия игры гостевой прогресс недоступен.</p><a class="primary" href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.3.0/Meridian-17-Windows.zip">Скачать игру <svg><use href="#down"/></svg></a></div>
-<ol class="steps">
-<li><div><h3>Распакуйте архив</h3><p>Извлеките всю папку и запустите <strong>Meridian 17.exe</strong>. Для тренировки без сети откройте <strong>Meridian Practice.exe</strong>. Если Windows сообщает о нехватке MSVCP140.dll, установите <a href="https://aka.ms/vc14/vc_redist.x64.exe">Visual C++ x64</a>.</p></div></li>
-<li><div><h3>Соберитесь в одном мире</h3><p>На главном экране выберите «Гавань» или «Маяк». Примите условия сетевой игры. Чтобы пригласить друзей, выберите «Отряд» и передайте им шестизначный код.</p></div></li>
-<li><div><h3>Заберите плёнку</h3><p>Выберите горожанина и откройте <kbd>V</kbd> → «Заказ Веги». У витрины удерживайте <kbd>E</kbd>, чтобы надеть маску. Отпустите и удерживайте снова, чтобы забрать товар. На геймпаде используйте <kbd>RB</kbd> и <kbd>X</kbd>.</p></div></li>
-<li><div><h3>Сохраните выручку</h3><p>Продайте товар, подберите конверт и следуйте к метро. Дождитесь окончания отсчёта и проверьте итог смены. <a href="guide.pdf">Открыть руководство с картинками</a></p></div></li>
-</ol>
-</section>
 <details class="files"><summary>Файлы, контрольные суммы и свой сервер</summary><div class="filelist">
 <p>Для Windows x64 с поддержкой DirectX 12 и Shader Model 6. Игра и сервер версии 17 используют отдельные профили.</p>
-<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.3.0/Meridian-17-Windows.zip">Meridian-17-Windows.zip <svg><use href="#down"/></svg></a>
-<code>8c8f614292bbb10eadf04d162a5f2ac260c0841bf1cd50d5ac07bcf71cadbe30</code>
-<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.3.0/Meridian-17-Server-Linux-x64.tar.gz">Meridian-17-Server-Linux-x64.tar.gz <svg><use href="#down"/></svg></a>
-<code>bfc2748e2cc120bf664d1cffa6eb01c315dd1430cd836f7de1a6180fbdfbf661</code>
-<p><a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.3.0/SHA256.txt">Скачать SHA256.txt</a> <a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.3.0">Страница релиза</a></p>
+<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.4.0/Meridian-17-Windows.zip">Meridian-17-Windows.zip <svg><use href="#down"/></svg></a>
+<code>c80dd1099f566ff15cab1b228dd9e358185a03164551982669906df878f714d3</code>
+<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.4.0/Meridian-17-Server-Linux-x64.tar.gz">Meridian-17-Server-Linux-x64.tar.gz <svg><use href="#down"/></svg></a>
+<code>fa542370f659d4ba00fa60c86e3c0736f07748429113f2af6b78fb298143e917</code>
+<p><a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.4.0/SHA256.txt">Скачать SHA256.txt</a> <a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.4.0">Страница релиза</a></p>
 </div></details>
-<footer><a href="#top" class="logo"><svg><use href="#brand"/></svg>MERIDIAN <b>17</b></a><span>Unreal Engine 5.9</span><a href="guide.pdf">Руководство PDF</a><a href="legal.html">Правила и данные · 16+</a><a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.3.0">GitHub <svg><use href="#ext"/></svg></a></footer>
+<footer><a href="#top" class="logo"><svg><use href="#brand"/></svg>MERIDIAN <b>17</b></a><span>Unreal Engine 5.9</span><a href="guide.pdf">Руководство PDF</a><a href="legal.html">Правила и данные · 16+</a><a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.4.0">GitHub <svg><use href="#ext"/></svg></a></footer>
 </div>
-<dialog id="gallery"><button type="button" aria-label="Закрыть" id="close"><svg><use href="#cross"/></svg></button><img alt="" id="big" src="img/atrium-lobby.webp"><span id="big-caption"></span></dialog>
+<dialog id="gallery"><button type="button" aria-label="Закрыть" id="close"><svg><use href="#cross"/></svg></button><img alt="" id="big" src="img/night-lobby.webp"><span id="big-caption"></span></dialog>
 </body></html>

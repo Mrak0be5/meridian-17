@@ -1,24 +1,9 @@
-# Meridian 17.3.0 · Атриум
+# Meridian 17.4.0 · Ночная смена
 
-[Скачать для Windows](https://github.com/Mrak0be5/meridian-17/releases/download/v17.3.0/Meridian-17-Windows.zip) · [Миры и карта](https://mrak0be5.github.io/meridian-17/) · [Руководство PDF](https://mrak0be5.github.io/meridian-17/guide.pdf) · [Ролик из игры](https://mrak0be5.github.io/meridian-17/img/atrium.mp4)
+[Скачать для Windows](https://github.com/Mrak0be5/meridian-17/releases/download/v17.4.0/Meridian-17-Windows.zip) · [Карта и состояние миров](https://mrak0be5.github.io/meridian-17/) · [Руководство PDF](https://mrak0be5.github.io/meridian-17/guide.pdf) · [Ролик](https://mrak0be5.github.io/meridian-17/img/night.mp4)
 
-Сетевая игра от третьего лица для Windows x64 на Unreal Engine 5.9. Начните горожанином, соберите отряд из трёх человек или выйдите в патруль. На сервере «Гавань» прогресс сохраняется. На «Маяке» сезон меняется по понедельникам в 00:00 UTC.
+Распакуйте весь архив и запустите **Meridian 17.exe**. Для тренировки без сети откройте **Meridian Practice.exe**. Полное руководство лежит в **PLAY.txt** внутри архива. Нужны Windows x64, DirectX 12 и Shader Model 6.
 
-## Первый запуск
+В «Гавани» прогресс сохраняется между неделями. На «Маяке» сезон меняется по понедельникам в 00:00 UTC. Для совместной игры выберите один мир и откройте «Отряд». Перед подключением ознакомьтесь с [условиями сетевой игры 16+](https://mrak0be5.github.io/meridian-17/legal.html).
 
-1. Распакуйте весь архив. Запустите **Meridian 17.exe** для проверки подписи и обновлений или **Meridian.exe** для прямого входа.
-2. Выберите мир на главном экране. Для совместной игры выберите один мир и откройте **Отряд**. В режиме **Тренировка** игра запустит локальный сервер.
-3. Выберите роль. Чтобы начать первый заказ, откройте **V → Заказ Веги**. У витрины удерживайте **E**, отпустите и удерживайте ещё раз. Продайте товар, подберите выручку и доберитесь до выхода.
-4. На геймпаде **RB** открывает круговое меню, **X** взаимодействует с целью, **A** подтверждает выбор, **B** возвращает назад.
-
-Для игры нужна видеокарта с DirectX 12 и Shader Model 6. Состояние обоих миров можно проверить [на странице игры](https://mrak0be5.github.io/meridian-17/#realms). Перед подключением ознакомьтесь с [условиями сетевой игры 16+](https://mrak0be5.github.io/meridian-17/legal.html).
-
-Прогресс в каждом мире хранится отдельно. Чтобы вернуться к персонажу, откройте тот же мир из той же учётной записи Windows. Если Windows сообщила об ошибке сохранения, нажмите **R** для повтора. При выборе **G** вход будет гостевым. После выхода из игры вернуться в такой профиль нельзя.
-
-## Файлы
-
-- [Сервер Linux x86-64](https://github.com/Mrak0be5/meridian-17/releases/download/v17.3.0/Meridian-17-Server-Linux-x64.tar.gz)
-- [Контрольные суммы SHA-256](https://github.com/Mrak0be5/meridian-17/releases/download/v17.3.0/SHA256.txt)
-- [Предыдущая версия 17.2.0](https://github.com/Mrak0be5/meridian-17/releases/tag/v17.2.0)
-
-Обновление файлов проходит через подписанный манифест. Сохраните локальный профиль и не передавайте другим людям файлы доступа или код восстановления.
+[Сервер Linux x86-64](https://github.com/Mrak0be5/meridian-17/releases/download/v17.4.0/Meridian-17-Server-Linux-x64.tar.gz) · [SHA256.txt](https://github.com/Mrak0be5/meridian-17/releases/download/v17.4.0/SHA256.txt) · [Предыдущая версия 17.3.0](https://github.com/Mrak0be5/meridian-17/releases/tag/v17.3.0)
