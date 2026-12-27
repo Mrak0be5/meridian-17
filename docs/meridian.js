@@ -1,4 +1,4 @@
-/* Meridian 17.4.0 (170400) */
+/* Meridian 17.5.0 (170500) */
 'use strict';
 const byId=id=>document.getElementById(id);
 const $$=selector=>Array.from(document.querySelectorAll(selector));
@@ -130,3 +130,28 @@ document.querySelector('.trailer-link').addEventListener('click',()=>{
   if(playback)playback.catch(()=>{ /* The standard player controls remain available. */ });
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cinema.pause()});
+
+const bayPlaces=[
+ ['night-blue','bay-blue','Вход в метро в сумерках','На козырьке появились подсвеченные буквы и указатели.'],
+ ['bay-174-quay','bay-175-quay','Закат над грузовым портом','За кранами видны подвесной мост и дома на дальнем берегу.'],
+ ['bay-174-market','bay-175-market','Рынок','Лампы над торговыми рядами освещают проход между прилавками.']
+];
+const placeControls=bayPlaces.map((_,i)=>byId('place'+i));
+placeControls.forEach((b,i)=>b.addEventListener('click',()=>{
+  const [before,after,place,caption]=bayPlaces[i];
+  placeControls.forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)));
+  for(const [key,file,version] of [['oldPlace',before,'17.4'],['newPlace',after,'17.5']]){
+    const photo=byId(key);
+    photo.src='img/'+file+'.webp';
+    photo.alt=place+', версия '+version;
+  }
+  byId('bayCaption').textContent=place+'. '+caption;
+}));
+const bayReveal=byId('reveal');
+function compareBay(){
+  const v=Math.max(0,Math.min(100,Number(bayReveal.value)));
+  byId('split').style.setProperty('--left',v+'%');
+  bayReveal.setAttribute('aria-valuetext','17.4 — '+v+'%, 17.5 — '+(100-v)+'%');
+}
+bayReveal.addEventListener('input',compareBay);
+compareBay();
