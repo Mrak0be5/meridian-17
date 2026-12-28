@@ -8,13 +8,13 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src wss://5.222.122.96:23711 wss://5.222.122.96:23712; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="description" content="Меридиан 17. Командные ограбления, погони и борьба за районы города. Скачайте игру для Windows, выберите мир и выходите на первую смену.">
-<meta property="og:title" content="Meridian 17.5.0 · Огни залива">
+<meta property="og:title" content="Meridian 17.6.0 · Бархатный сезон">
 <meta property="og:description" content="Встречаемся у метро. Командные ограбления и погони в прибрежном городе.">
-<meta property="og:image" content="https://mrak0be5.github.io/meridian-17/img/bay-og.jpg">
-<title>Meridian 17.5.0 · Огни залива</title>
+<meta property="og:image" content="https://mrak0be5.github.io/meridian-17/img/velvet-og.jpg">
+<title>Meridian 17.6.0 · Бархатный сезон</title>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="meridian.css?v=170500">
-<script src="meridian.js?v=170500" defer></script>
+<link rel="stylesheet" href="meridian.css?v=170600">
+<script src="meridian.js?v=170600" defer></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" width="0" height="0"><defs>
@@ -30,17 +30,17 @@
 <div class="opening" id="top">
 <header class="wrap nav">
 <a href="#top" class="logo" aria-label="Meridian 17"><svg><use href="#brand"/></svg>MERIDIAN <b>17</b></a>
-<nav aria-label="Навигация"><a href="#start">Как играть</a><a href="#district">Кадры</a><a href="#transport">Карта</a><a href="#realms">Миры</a></nav>
+<nav aria-label="Навигация"><a href="#start">Как играть</a><a href="#district">Кадры</a><a href="#atelier">Студия</a><a href="#transport">Карта</a><a href="#realms">Миры</a></nav>
 <a href="guide.pdf" class="plain top-link">Руководство <svg><use href="#ext"/></svg></a>
 </header>
 <main id="content">
 <section class="hero wrap" aria-labelledby="headline">
 <div class="banner">
-<div class="eyebrow accent"><span class="dash"></span> Meridian 17.5.0 · Windows · 16+</div>
-<h1 id="headline">Огни<br><em>залива</em></h1>
-<p class="intro">Пройдите через галерею к метро, заберите груз и уходите от погони. Или выйдите на улицы вместе с патрулём.</p>
+<div class="eyebrow accent"><span class="dash"></span> Meridian 17.6.0 · Windows · 16+</div>
+<h1 id="headline">Бархатный<br><em>сезон</em></h1>
+<p class="intro">Вынесите добычу через метро или перехватите курьера на набережной. Соберите отряд в одном из двух миров.</p>
 <div class="actions">
-<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.5.0/Meridian-17-Windows.zip" class="primary"><svg><use href="#wind"/></svg><span>Скачать для Windows</span><svg><use href="#down"/></svg></a>
+<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.6.0/Meridian-17-Windows.zip" class="primary"><svg><use href="#wind"/></svg><span>Скачать для Windows</span><svg><use href="#down"/></svg></a>
 <a href="#film" class="plain trailer-link"><span aria-hidden="true">▶</span> Смотреть ролик</a>
 </div>
 <div class="build">Windows x64 <i></i> ZIP, 2,13 ГБ <i></i> DX12</div>
@@ -51,9 +51,9 @@
 <div class="wrap">
 <section id="start" class="space intro-screen border">
 <div><h2>Первая смена</h2>
-<p class="support"><strong>Уже играете в 17.4?</strong> Запустите <strong>Meridian 17.exe</strong> в своей папке игры. Если все файлы целы, для обновления хватит 88,6 МБ.</p>
+<p class="support"><strong>Обновление с 17.5</strong> · Запустите <strong>Meridian 17.exe</strong> в своей папке игры. Если все файлы целы, понадобится 99,7 МБ.</p>
 <p class="support"><strong>Первая установка.</strong> Распакуйте весь ZIP в новую папку. Запустите <strong>Meridian 17.exe</strong> для проверки обновлений. Для игры без сети откройте <strong>Meridian Practice.exe</strong>.</p>
-<p class="note">Чтобы рассмотреть Вегу и сделать снимки без подключения к миру, откройте <strong>Vega Studio.exe</strong>.</p>
+<p class="note"><a href="#atelier">В студии Веги</a> можно менять свет, костюм и ракурс. Для съёмки крупным планом есть отдельный пакет текстур до 8K.</p>
 <p class="note">Полное руководство находится в <strong>PLAY.txt</strong> внутри архива. <a href="guide.pdf">Открыть руководство PDF</a></p>
 <p class="note">Если Windows сообщает о нехватке MSVCP140.dll, установите <a href="https://aka.ms/vc14/vc_redist.x64.exe">Visual C++ x64</a>.</p>
 </div>
@@ -82,35 +82,56 @@
 <div class="lead"><h2>Квартал у воды</h2><p class="support">Пять кадров из игры. Откройте любой, чтобы рассмотреть детали.</p></div>
 <div class="show">
 <div class="poster">
-<button class="shot" type="button" aria-label="Смотреть кадр крупно"><img id="scene" src="img/bay-lobby.webp" alt="Вега в торговом центре" loading="lazy" decoding="async" width="1920" height="1080"><span><svg><use href="#ext"/></svg></span></button>
+<button class="shot" type="button" aria-label="Смотреть кадр крупно"><img id="scene" src="img/velvet-lobby.webp" alt="Вега в торговом центре" loading="lazy" decoding="async" width="1920" height="1080"><span><svg><use href="#ext"/></svg></span></button>
 <div class="scene-foot"><span class="micro" id="chapter">01 / 05</span><div class="spool"><button type="button" id="prev" aria-label="Предыдущий кадр"><svg><use href="#arrow"/></svg></button><button type="button" id="next" aria-label="Следующий кадр"><svg><use href="#arrow"/></svg></button></div><span id="caption" aria-live="polite">Вега в торговом центре</span></div>
 </div>
 <div class="tabs" aria-label="Выбрать кадр">
-<button type="button" aria-pressed="true" data-image="bay-lobby.webp" data-caption="Вега в торговом центре"><span><b>Галерея</b></span></button>
-<button type="button" aria-pressed="false" data-image="bay-city.webp" data-caption="Торговый квартал днём"><span><b>Квартал у метро</b></span></button>
-<button type="button" aria-pressed="false" data-image="bay-sunset.webp" data-caption="Площадь у метро на закате"><span><b>Закат</b></span></button>
-<button type="button" aria-pressed="false" data-image="bay-blue.webp" data-caption="Вход в метро в сумерках"><span><b>Сумерки</b></span></button>
-<button type="button" aria-pressed="false" data-image="bay-rain.webp" data-caption="Огни павильонов после дождя"><span><b>После дождя</b></span></button>
+<button type="button" aria-pressed="true" data-image="velvet-lobby.webp" data-caption="Вега в торговом центре"><span><b>Галерея</b></span></button>
+<button type="button" aria-pressed="false" data-image="velvet-city.webp" data-caption="Торговый квартал днём"><span><b>Квартал у метро</b></span></button>
+<button type="button" aria-pressed="false" data-image="velvet-sunset.webp" data-caption="Площадь у метро на закате"><span><b>Закат</b></span></button>
+<button type="button" aria-pressed="false" data-image="velvet-blue.webp" data-caption="Вход в метро в сумерках"><span><b>Сумерки</b></span></button>
+<button type="button" aria-pressed="false" data-image="velvet-rain.webp" data-caption="Огни павильонов после дождя"><span><b>После дождя</b></span></button>
 </div>
 </div>
 <div id="film" class="film">
-<div><h3>Вечер в Меридиане</h3><p>24 секунды из Windows-версии. Камера и время суток выбраны для съёмки. Взрыв и пожар показаны в тестовой сцене. Видео без звука.</p><a href="img/bay.mp4" download>Скачать видео</a></div>
-<video controls muted playsinline preload="none" poster="img/bay-sunset.webp" width="1920" height="1080" aria-label="Видео из игры"><source src="img/bay.mp4" type="video/mp4"></video>
+<div><h3>От галереи до причала</h3><p>24 секунды из Windows-версии. Камера и время суток выбраны для съёмки. Взрыв и пожар показаны в тестовой сцене. Видео без звука.</p><a href="img/velvet.mp4" download>Скачать видео</a></div>
+<video controls muted playsinline preload="none" poster="img/velvet-sunset.webp" width="1920" height="1080" aria-label="Видео из игры"><source src="img/velvet.mp4" type="video/mp4"></video>
 </div></section>
 <section id="compare" class="space border">
-<div class="lead"><h2>До и после</h2><p class="support" id="compare-hint">Выберите место и передвиньте разделитель. Слева версия 17.4, справа — 17.5.</p></div>
+<div class="lead"><h2>До и после</h2><p class="support" id="compare-hint">Передвиньте разделитель. Слева 17.5, справа 17.6. Обе версии сняты без дополнительного пакета текстур.</p></div>
 <div class="vistas" role="group" aria-label="Сцена для сравнения">
-<button type="button" id="place0" aria-controls="split" aria-pressed="true">Метро</button>
-<button type="button" id="place1" aria-controls="split" aria-pressed="false">Порт</button>
-<button type="button" id="place2" aria-controls="split" aria-pressed="false">Рынок</button>
+<button type="button" id="place0" aria-controls="split" aria-pressed="true">Мотоцикл</button>
+<button type="button" id="place1" aria-controls="split" aria-pressed="false">Куртка</button>
+<button type="button" id="place2" aria-controls="split" aria-pressed="false">Хранилище</button>
+<button type="button" id="place3" aria-controls="split" aria-pressed="false">Метро</button>
+<button type="button" id="place4" aria-controls="split" aria-pressed="false">Порт</button>
+<button type="button" id="place5" aria-controls="split" aria-pressed="false">Тоннель</button>
+<button type="button" id="place6" aria-controls="split" aria-pressed="false">Вспышка</button>
 </div>
 <div class="compare" id="split">
-<img id="newPlace" src="img/bay-blue.webp" alt="Вход в метро в версии 17.5" decoding="async" loading="lazy" width="1920" height="1080">
-<img id="oldPlace" src="img/night-blue.webp" alt="Тот же ракурс в версии 17.4" decoding="async" loading="lazy" width="1920" height="1080">
-<span>17.4</span><span>17.5</span><div class="rail" aria-hidden="true"><b>↔</b></div>
-<input type="range" min="0" max="100" value="44" id="reveal" aria-label="Доля кадра версии 17.4" aria-describedby="compare-hint">
+<img id="newPlace" src="img/velvet-176-bike.webp" alt="Мотоцикл, версия 17.6" decoding="async" loading="lazy" width="1536" height="864">
+<img id="oldPlace" src="img/velvet-175-bike.webp" alt="Мотоцикл, версия 17.5" decoding="async" loading="lazy" width="1536" height="864">
+<span>17.5</span><span>17.6</span><div class="rail" aria-hidden="true"><b>↔</b></div>
+<input type="range" min="0" max="100" value="44" id="reveal" aria-label="Доля кадра версии 17.5" aria-describedby="compare-hint">
 </div>
-<p id="bayCaption" aria-live="polite">Вход в метро в сумерках. На козырьке появились подсвеченные буквы и указатели.</p>
+<p id="bayCaption" aria-live="polite">Мотоцикл. Бензобак получил округлый профиль и узкую золотую полосу. Взгляните на пружину амортизатора и задний диск.</p>
+</section>
+<section id="atelier" class="space border">
+<div class="lead"><h2>Студия Веги</h2><p class="support">Откройте <strong>Vega Studio.exe</strong> без подключения к миру. Клавиша <kbd>L</kbd> меняет свет, <kbd>O</kbd> запускает облёт камеры, <kbd>V</kbd> замедляет движение.</p></div>
+<div class="lightbook"><figure><img alt="Вега, свет «Закат»" src="img/velvet-light-sunset.webp" width="768" height="960" loading="lazy" decoding="async"><figcaption>Закат</figcaption></figure>
+<figure><img alt="Вега, свет «Жемчуг»" src="img/velvet-light-pearl.webp" width="768" height="960" loading="lazy" decoding="async"><figcaption>Жемчуг</figcaption></figure>
+<figure><img alt="Вега, свет «Неон»" src="img/velvet-light-neon.webp" width="768" height="960" loading="lazy" decoding="async"><figcaption>Неон</figcaption></figure></div>
+<div class="texture-install"><div>
+<h3>Текстуры Веги до 8K</h3>
+<p>Дополнение для крупных планов. Эти три портрета сняты с ним. Для игры и съёмки достаточно основного архива.</p>
+<a class="texture-download" href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.6.0/Meridian-17-Ultra-8K.zip">Скачать текстуры · 1,12 ГБ <svg><use href="#down"/></svg></a>
+</div>
+<div class="pack-guide"><h3>Как установить</h3>
+<ol><li>Распакуйте основной ZIP версии 17.6.0 в отдельную пустую папку.</li>
+<li>В эту же папку распакуйте ZIP с текстурами. Три новых файла окажутся в <code>Meridian/Content/Paks</code>.</li>
+<li>Откройте <strong>Vega Studio.exe</strong>, <strong>Meridian Practice.exe</strong> или <strong>Meridian.exe</strong>. Чтобы включить «Максимум», на титульном экране игры нажмите <kbd>F12</kbd> и откройте вкладку «Графика». Затем войдите в студию через <kbd>Ctrl + F1</kbd>.</li></ol>
+<p>На «Максимуме» студия заранее подгружает текстуры тела и видимой одежды, если движок видит от 16 ГиБ выделенной видеопамяти. При меньшем объёме детализация зависит от ракурса и нагрузки.</p>
+<p>Дополнение рассчитано только на 17.6.0. Для автоматических обновлений оставьте отдельную обычную установку. Не добавляйте файлы в кеш программы обновления.</p></div></div>
 </section>
 <section class="space border" id="transport">
 <div class="lead"><div><h2>Куда везти груз?</h2></div><p class="support">Выберите рынок на карте и посчитайте, сколько денег окажется у ваших ног после продажи.</p></div>
@@ -161,20 +182,22 @@
 <article><div class="world-title"><p class="micro">Мир 02 &nbsp; / &nbsp; <kbd>F5</kbd></p><span class="dot" id="state1">Проверяем</span></div>
 <h3>Маяк</h3><p>Смена сезона по понедельникам в 00:00 UTC. На старте $ 1 200. Ранг досье и косметика сохраняются.</p><div class="reading" id="info1">Подключение через игру</div><div class="solo">Одиночный вход с 30-й по 59-ю минуту каждого часа</div></article>
 </div>
-<p class="note"><strong>Новое в 17.5.0</strong> У станции появились объёмные буквы и световые панели. Вега переводит взгляд и мягко поворачивает голову, одежда движется в такт шагам. На мокрой площади из-под обуви летят брызги, ветер уносит дым от машин.
-<a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.5.0">Все изменения</a> · <a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.4.0">Предыдущая версия</a></p>
+<p class="note"><strong>Новое в 17.6.0</strong> У мотоцикла изменились бак, фара и подвеска. Вега плавнее останавливается после бега. Дым сносит ветром, а с навесов стекает дождевая вода.
+<a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.6.0">Все изменения</a> · <a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.5.0">Предыдущая версия</a></p>
 <p class="note"><strong>Как вернуться к своему персонажу</strong> Выберите тот же мир на том же ПК. Если Windows не смогла сохранить профиль, нажмите <kbd>R</kbd> для повторной попытки. В этом случае <kbd>G</kbd> откроет гостевой сеанс до выхода из игры.</p>
 <p class="note">Общий мир доступен круглосуточно. В одиночной смене свой прогресс, без отрядов и кланов. Перейти можно из штаба через <kbd>RShift + F3</kbd> → «Неделя» → <kbd>G</kbd>.</p>
 </section>
 <details class="files"><summary>Файлы, контрольные суммы и свой сервер</summary><div class="filelist">
 <p>Для Windows x64 с поддержкой DirectX 12 и Shader Model 6. Игра и сервер версии 17 используют отдельные профили.</p>
-<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.5.0/Meridian-17-Windows.zip">Meridian-17-Windows.zip <svg><use href="#down"/></svg></a>
-<code>4edb81f4977056584209e69e3173680ec2bebe11c9c07b11f2a4ac89acb5c094</code>
-<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.5.0/Meridian-17-Server-Linux-x64.tar.gz">Meridian-17-Server-Linux-x64.tar.gz <svg><use href="#down"/></svg></a>
+<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.6.0/Meridian-17-Windows.zip">Meridian-17-Windows.zip <svg><use href="#down"/></svg></a>
+<code>1e500a2a6cf7d42cccdad0da0297a2cfa23b187d629b55577292bc7bef7cc3f9</code>
+<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.6.0/Meridian-17-Server-Linux-x64.tar.gz">Meridian-17-Server-Linux-x64.tar.gz <svg><use href="#down"/></svg></a>
 <code>fa542370f659d4ba00fa60c86e3c0736f07748429113f2af6b78fb298143e917</code>
-<p><a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.5.0/SHA256.txt">Скачать SHA256.txt</a> <a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.5.0">Страница релиза</a></p>
+<a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.6.0/Meridian-17-Ultra-8K.zip">Meridian-17-Ultra-8K.zip <svg><use href="#down"/></svg></a>
+<code>8997e70c9b0a90d77ea612641bbdda27fb2bc84885d18f788cf6fb7ff916d123</code>
+<p><a href="https://github.com/Mrak0be5/meridian-17/releases/download/v17.6.0/SHA256.txt">Скачать SHA256.txt</a> <a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.6.0">Страница релиза</a></p>
 </div></details>
-<footer><a href="#top" class="logo"><svg><use href="#brand"/></svg>MERIDIAN <b>17</b></a><span>Unreal Engine 5.9</span><a href="guide.pdf">Руководство PDF</a><a href="legal.html">Правила и данные · 16+</a><a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.5.0">GitHub <svg><use href="#ext"/></svg></a></footer>
+<footer><a href="#top" class="logo"><svg><use href="#brand"/></svg>MERIDIAN <b>17</b></a><span>Unreal Engine 5.9</span><a href="guide.pdf">Руководство PDF</a><a href="legal.html">Правила и данные · 16+</a><a href="https://github.com/Mrak0be5/meridian-17/releases/tag/v17.6.0">GitHub <svg><use href="#ext"/></svg></a></footer>
 </div>
-<dialog id="gallery"><button type="button" aria-label="Закрыть" id="close"><svg><use href="#cross"/></svg></button><img alt="" id="big" src="img/bay-lobby.webp"><span id="big-caption"></span></dialog>
+<dialog id="gallery"><button type="button" aria-label="Закрыть" id="close"><svg><use href="#cross"/></svg></button><img alt="" id="big" src="img/velvet-lobby.webp"><span id="big-caption"></span></dialog>
 </body></html>

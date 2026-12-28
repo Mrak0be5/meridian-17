@@ -1,4 +1,4 @@
-/* Meridian 17.5.0 (170500) */
+/* Meridian 17.6.0 (170600) */
 'use strict';
 const byId=id=>document.getElementById(id);
 const $$=selector=>Array.from(document.querySelectorAll(selector));
@@ -132,15 +132,54 @@ document.querySelector('.trailer-link').addEventListener('click',()=>{
 document.addEventListener('visibilitychange',()=>{if(document.hidden)cinema.pause()});
 
 const bayPlaces=[
- ['night-blue','bay-blue','Вход в метро в сумерках','На козырьке появились подсвеченные буквы и указатели.'],
- ['bay-174-quay','bay-175-quay','Закат над грузовым портом','За кранами видны подвесной мост и дома на дальнем берегу.'],
- ['bay-174-market','bay-175-market','Рынок','Лампы над торговыми рядами освещают проход между прилавками.']
+  [
+    "velvet-175-bike",
+    "velvet-176-bike",
+    "Мотоцикл",
+    "Бензобак получил округлый профиль и узкую золотую полосу. Взгляните на пружину амортизатора и задний диск."
+  ],
+  [
+    "velvet-175-sleeve",
+    "velvet-176-sleeve",
+    "Куртка",
+    "Крупный план из студии. На сгибе видно зерно кожи, на воротнике — отдельные зубцы молнии."
+  ],
+  [
+    "velvet-175-bank",
+    "velvet-176-bank",
+    "Хранилище",
+    "Вокруг штурвала появились кольца замка, по бокам двери — ячейки и латунные накладки."
+  ],
+  [
+    "velvet-175-metro",
+    "velvet-176-metro",
+    "Метро",
+    "Над входом появились часы. Под навесом видны маршрутные таблички, на камне — тонкие полосы латуни."
+  ],
+  [
+    "velvet-175-quay",
+    "velvet-176-quay",
+    "Порт",
+    "Сравните кромку борта, палубу и ограждение надстройки. На воде расходятся блики от солнца."
+  ],
+  [
+    "velvet-175-passage",
+    "velvet-176-passage",
+    "Тоннель",
+    "Первые секунды на Кольце. На месте обрыва дороги теперь видны арки тоннеля и берег залива. Время суток в двух прохождениях может отличаться."
+  ],
+  [
+    "velvet-175-fire",
+    "velvet-176-fire",
+    "Вспышка",
+    "Кадры проверки эффектов. Теперь сквозь вспышку видно искры и расходящееся по плитке кольцо пыли."
+  ]
 ];
 const placeControls=bayPlaces.map((_,i)=>byId('place'+i));
 placeControls.forEach((b,i)=>b.addEventListener('click',()=>{
   const [before,after,place,caption]=bayPlaces[i];
   placeControls.forEach((c,j)=>c.setAttribute('aria-pressed',String(i===j)));
-  for(const [key,file,version] of [['oldPlace',before,'17.4'],['newPlace',after,'17.5']]){
+  for(const [key,file,version] of [['oldPlace',before,'17.5'],['newPlace',after,'17.6']]){
     const photo=byId(key);
     photo.src='img/'+file+'.webp';
     photo.alt=place+', версия '+version;
@@ -151,7 +190,7 @@ const bayReveal=byId('reveal');
 function compareBay(){
   const v=Math.max(0,Math.min(100,Number(bayReveal.value)));
   byId('split').style.setProperty('--left',v+'%');
-  bayReveal.setAttribute('aria-valuetext','17.4 — '+v+'%, 17.5 — '+(100-v)+'%');
+  bayReveal.setAttribute('aria-valuetext','17.5 — '+v+'%, 17.6 — '+(100-v)+'%');
 }
 bayReveal.addEventListener('input',compareBay);
 compareBay();
